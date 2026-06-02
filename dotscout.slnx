@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DotScout.Application/DotScout.Application.csproj" />
+    <Project Path="src/DotScout.Cli/DotScout.Cli.csproj" />
+    <Project Path="src/DotScout.Domain/DotScout.Domain.csproj" />
+    <Project Path="src/DotScout.Infrastructure/DotScout.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotScout.Application.Tests/DotScout.Application.Tests.csproj" />
+    <Project Path="tests/DotScout.Domain.Tests/DotScout.Domain.Tests.csproj" />
+    <Project Path="tests/DotScout.E2E.Tests/DotScout.E2E.Tests.csproj" />
+    <Project Path="tests/DotScout.Infrastructure.Tests/DotScout.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Fixtures/">
+    <Project Path="tests/Fixtures/SampleProject/SampleProject.csproj" />
+  </Folder>
+</Solution>

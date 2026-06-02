@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+    <PackageReference Include="TUnit" Version="1.48.0" />
+    <PackageReference Include="TUnit.Assertions" Version="1.48.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DotScout.Application\DotScout.Application.csproj" />
+    <ProjectReference Include="..\..\src\DotScout.Infrastructure\DotScout.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\DotScout.Cli\DotScout.Cli.csproj" />
+  </ItemGroup>
+</Project>

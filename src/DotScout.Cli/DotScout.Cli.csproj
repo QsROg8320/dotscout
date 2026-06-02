@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DotScout.Application\DotScout.Application.csproj" />
+    <ProjectReference Include="..\DotScout.Infrastructure\DotScout.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.8" />
+    <PackageReference Include="ModelContextProtocol" Version="1.3.0" />
+    <PackageReference Include="ConsoleAppFramework" Version="5.*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+
+  <!-- Copy the real dotnet.exe into the publish directory so Windows process search finds it
+       before any PATH shims (e.g. Conda) that may shadow dotnet.exe in the app directory. -->
+  <Target Name="CopyRealDotnetExe" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true' AND $([MSBuild]::IsOsPlatform('Windows'))">
+    <PropertyGroup>
+      <_DotnetRoot>$(DOTNET_ROOT)</_DotnetRoot>
+      <_DotnetRoot Condition="'$(_DotnetRoot)' == ''">C:\Program Files\dotnet</_DotnetRoot>
+      <_RealDotnetExe>$(_DotnetRoot)\dotnet.exe</_RealDotnetExe>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_RealDotnetExe)" DestinationFiles="$(PublishDir)dotnet.exe"
+          Condition="Exists('$(_RealDotnetExe)')"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+</Project>
